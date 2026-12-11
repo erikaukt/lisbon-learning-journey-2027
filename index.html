@@ -1,0 +1,2624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lisbon Learning Journey 2027 — Student Onboarding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #141414;
+      --paper: #fffdf5;
+      --cream: #fff6e0;
+      --blue: #3b8ce8;
+      --lime: #c8ec4a;
+      --coral: #f05a36;
+      --lilac: #e796f7;
+      --gold: #f9bd38;
+      --mint: #bbf7d0;
+      --green: #16a34a;
+      --green-dark: #14532d;
+      --red-bg: #fee2e2;
+      --red: #b91c1c;
+      --muted: #4b5563;
+      --border: 2.5px solid #141414;
+      --border-lg: 3px solid #141414;
+      --shadow: 4px 4px 0 #141414;
+      --shadow-lg: 6px 6px 0 #141414;
+      --shadow-sm: 3px 3px 0 #141414;
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(20, 20, 20, 0.06) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .display-font {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+
+    .pop-ribbon {
+      height: 12px;
+      border-bottom: var(--border);
+      background: repeating-linear-gradient(
+        90deg,
+        var(--blue) 0px, var(--blue) 40px,
+        var(--lime) 40px, var(--lime) 80px,
+        var(--coral) 80px, var(--coral) 120px,
+        var(--lilac) 120px, var(--lilac) 160px,
+        var(--gold) 160px, var(--gold) 200px
+      );
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 22px 16px 64px;
+    }
+
+    /* HERO */
+    .hero-card {
+      background: #ffffff;
+      border: var(--border-lg);
+      border-radius: 26px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .hero-art-wrap {
+      position: relative;
+      background: #ffffff;
+      border-bottom: var(--border-lg);
+      padding: 12px;
+    }
+
+    .hero-art {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+    }
+
+    .hero-stickers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sticker-date {
+      background: var(--gold);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 #141414;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .sticker-tram {
+      background: var(--lime);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 #141414;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .hero-body {
+      background: var(--blue);
+      color: #ffffff;
+      padding: 20px 22px 22px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.6rem, 3.8vw, 2.2rem);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .hero-sub {
+      margin: 6px 0 0;
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 560px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .pop-stat-box {
+      background: var(--paper);
+      color: var(--ink);
+      border: var(--border);
+      border-radius: 18px;
+      padding: 13px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .cd-cell {
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 5px 4px;
+    }
+    .cd-cell:nth-child(1) { background: var(--gold); }
+    .cd-cell:nth-child(2) { background: var(--lime); }
+    .cd-cell:nth-child(3) { background: var(--lilac); }
+    .cd-cell:nth-child(4) { background: #ffd4c9; }
+    .cd-num {
+      font-family: "DM Sans", system-ui, sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .cd-lbl { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      overflow: hidden;
+      margin: 8px 0 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--lime);
+      transition: width 0.3s ease;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: var(--border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      color: var(--ink);
+      background: #ffffff;
+    }
+    .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #141414; }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #141414; }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: 2px 2px 0 #141414 !important;
+    }
+    .btn-lg { padding: 13px 22px; font-size: 14px; border-radius: 16px; }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-lime { background: var(--lime); color: var(--ink); }
+    .btn-coral { background: var(--coral); color: #ffffff; }
+    .btn-blue { background: var(--blue); color: #ffffff; }
+    .btn-lilac { background: var(--lilac); color: var(--ink); }
+    .btn-green { background: var(--green); color: #ffffff; }
+    .btn-white { background: #ffffff; color: var(--ink); }
+    .btn-xs { padding: 4px 10px; font-size: 11px; border-radius: 9px; border-width: 2px; box-shadow: 2px 2px 0 #141414; }
+
+    /* GUIDED ONBOARDING STEPPER */
+    .stepper-card {
+      background: #ffffff;
+      border: var(--border-lg);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+    }
+
+    .stepper-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(120px, 1fr));
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .step-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+      box-shadow: 2px 2px 0 #141414;
+    }
+    .step-pill:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 #141414; }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: "DM Sans", system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-meta { min-width: 0; }
+    .step-kicker { font-size: 10px; font-weight: 600; text-transform: uppercase; opacity: 0.75; line-height: 1.1; }
+    .step-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .step-pill.done {
+      background: var(--mint);
+      color: var(--green-dark);
+    }
+    .step-pill.done .step-num {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .step-pill.active[data-step="1"] { background: var(--coral); color: #ffffff; box-shadow: 4px 4px 0 #141414; }
+    .step-pill.active[data-step="2"] { background: var(--blue);  color: #ffffff; box-shadow: 4px 4px 0 #141414; }
+    .step-pill.active[data-step="3"] { background: var(--lilac); color: var(--ink); box-shadow: 4px 4px 0 #141414; }
+    .step-pill.active[data-step="4"] { background: var(--gold);  color: var(--ink); box-shadow: 4px 4px 0 #141414; }
+    .step-pill.active[data-step="5"] { background: var(--lime);  color: var(--ink); box-shadow: 4px 4px 0 #141414; }
+    .step-pill.active .step-num { background: #ffffff; color: var(--ink); }
+
+    .step-pill.locked {
+      background: #f3f1ea;
+      color: #6b7280;
+      opacity: 0.72;
+      cursor: not-allowed;
+      box-shadow: 1px 1px 0 #141414;
+    }
+    .step-pill.locked:hover { transform: none; box-shadow: 1px 1px 0 #141414; }
+    .step-pill.locked .step-num { background: #e5e7eb; color: #4b5563; font-size: 12px; }
+
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake { animation: lockShake 0.35s ease; }
+
+    .lock-toast {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .lock-toast.show { display: block; animation: popIn 0.2s ease; }
+
+    .active-student-box {
+      margin-top: 16px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      border: var(--border-lg);
+      box-shadow: var(--shadow);
+      background: #dbeafe;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .active-student-box.show { display: flex; animation: popIn 0.2s ease; }
+    .active-student-box.is-done { background: var(--mint); }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-btn {
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--ink); color: #ffffff; }
+
+    /* COACH SIDEBAR & FLOATING TRIGGER */
+    .coach-fab {
+      position: fixed;
+      right: 18px;
+      top: 22px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 #141414;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+    }
+    .coach-fab:hover {
+      background: var(--cream);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #141414;
+    }
+    .coach-fab:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 #141414;
+    }
+    .coach-fab.signed-in {
+      background: var(--ink);
+      color: #ffffff;
+      box-shadow: 3px 3px 0 var(--lime);
+    }
+    .coach-fab.signed-in:hover {
+      background: #232323;
+      box-shadow: 4px 4px 0 var(--lime);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.42);
+      backdrop-filter: blur(3px);
+      z-index: 80;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+
+    .coach-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(420px, 94vw);
+      background: var(--paper);
+      border-left: 2.5px solid var(--ink);
+      box-shadow: -10px 0 36px rgba(20, 20, 20, 0.18);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(105%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .coach-drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 20px 22px;
+      background: #ffffff;
+      color: var(--ink);
+      border-bottom: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .drawer-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .drawer-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-top: 2px;
+    }
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .drawer-close:hover { background: var(--cream); }
+
+    .drawer-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .drawer-foot {
+      padding: 14px 22px;
+      border-top: 2px solid var(--ink);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .coach-login-card {
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 4px 4px 0 #141414;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .coach-icon-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+    .pass-wrap {
+      position: relative;
+      margin-top: 6px;
+    }
+    .pass-wrap input {
+      width: 100%;
+      padding: 11px 42px 11px 13px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--paper);
+      color: var(--ink);
+      outline: none;
+    }
+    .pass-wrap input:focus { background: #ffffff; border-color: var(--blue); }
+    .pass-toggle {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .pass-toggle:hover { color: var(--ink); }
+
+    .coach-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .coach-stat-tile {
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 13px 15px;
+      box-shadow: 3px 3px 0 #141414;
+    }
+    .coach-stat-num { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+    .coach-stat-lbl { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 3px; }
+
+    .coach-segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .coach-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .coach-seg-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .coach-search-wrap {
+      position: relative;
+    }
+    .coach-search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .coach-search-wrap input {
+      width: 100%;
+      padding: 9px 12px 9px 36px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--ink);
+      outline: none;
+    }
+    .coach-search-wrap input:focus { border-color: var(--blue); }
+
+    .coach-student-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .coach-student-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      font-size: 13px;
+    }
+    .coach-student-row.is-done {
+      background: var(--mint);
+      color: var(--green-dark);
+    }
+    .coach-login-err {
+      display: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .coach-login-err.show { display: block; }
+
+    /* STEP HEADER BANNER */
+    .step-banner {
+      border: var(--border-lg);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .sb-theme-1 { background: var(--lime); }
+    .sb-theme-2 { background: #dbeafe; }
+    .sb-theme-3 { background: #f5d0fe; }
+    .sb-theme-4 { background: #fef08a; }
+    .sb-theme-5 { background: #ecfccb; }
+
+    .step-panel { display: none; animation: popIn 0.22s ease; }
+    .step-panel.active { display: block; }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* STEP FOOTER NAV */
+    .step-footer {
+      margin-top: 22px;
+      background: #ffffff;
+      border: var(--border-lg);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .confirm-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .confirm-check input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    /* CARDS & GRIDS */
+    .card {
+      background: #ffffff;
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
+    }
+
+    .sticker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 2px solid var(--ink);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .sb-blue { background: var(--blue); color: #ffffff; }
+    .sb-coral { background: var(--coral); color: #ffffff; }
+    .sb-gold { background: var(--gold); color: var(--ink); }
+    .sb-lime { background: var(--lime); color: var(--ink); }
+    .sb-lilac { background: var(--lilac); color: var(--ink); }
+    .sb-green { background: var(--green); color: #ffffff; }
+
+    .label-muted { color: var(--muted); font-size: 12px; font-weight: 600; }
+
+    /* BOARDING PASSES */
+    .boarding-pass {
+      background: #ffffff;
+      border: var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .bp-head {
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-bottom: var(--border);
+    }
+    .bp-head-out { background: var(--gold); color: var(--ink); }
+    .bp-head-ret { background: var(--lilac); color: var(--ink); }
+    .bp-body { padding: 20px; }
+    .route-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .iata { font-family: "DM Sans", system-ui, sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+    .city { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .time { font-size: 20px; font-weight: 600; margin-top: 8px; font-variant-numeric: tabular-nums; }
+    .tz { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .flight-line { flex: 1; text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .flight-track { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+    .flight-track::before, .flight-track::after { content: ""; flex: 1; border-top: 2.5px dashed var(--ink); }
+    .bp-foot {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 2.5px dashed var(--ink);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      font-size: 12px;
+    }
+    .warn-pill-inline {
+      display: inline-block;
+      margin-top: 4px;
+      background: var(--coral);
+      color: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    /* PASSPORT LOOKUP */
+    .howto-box {
+      margin-bottom: 16px;
+    }
+    .howto-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .howto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .howto-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 3px 3px 0 #141414;
+      font-size: 15px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+    .howto-item-1 { background: #fef9c3; }
+    .howto-item-2 { background: #dbeafe; }
+    .howto-item-3 { background: #dcfce7; }
+    .howto-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .db-status-bar {
+      margin-top: 12px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: var(--cream);
+      border: var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .search-wrap { position: relative; margin-top: 14px; }
+    .search-input {
+      width: 100%;
+      padding: 13px 16px 13px 44px;
+      border: var(--border);
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      background: var(--paper);
+      color: var(--ink);
+      outline: none;
+      box-shadow: var(--shadow-sm);
+    }
+    .search-input:focus { background: #ffffff; border-color: var(--blue); }
+    .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 17px; pointer-events: none; }
+
+    .match-card {
+      margin-top: 14px;
+      border-radius: 18px;
+      border: var(--border);
+      box-shadow: var(--shadow);
+      background: #e0f2fe;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cred-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .cred-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 11px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .cred-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    .booking-group-card {
+      background: #ffffff;
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .group-header { padding: 14px 16px; border-bottom: var(--border); }
+    .gh-0 { background: var(--blue); color: #ffffff; }
+    .gh-1 { background: var(--lilac); color: var(--ink); }
+    .gh-2 { background: var(--gold); color: var(--ink); }
+    .gh-3 { background: var(--coral); color: #ffffff; }
+    .gh-4 { background: var(--lime); color: var(--ink); }
+    .group-body { padding: 14px 16px 16px; }
+
+    .name-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 13px; }
+    .name-list li {
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 600;
+    }
+    .name-list li.highlight { background: var(--gold); font-weight: 600; }
+    .name-list li.passport-done { background: var(--mint); border: 2px solid var(--ink); color: var(--green-dark); }
+    .name-list li.passport-done .student-name-text { font-weight: 600; color: var(--green-dark); }
+
+    .passport-check-label { display: flex; align-items: center; gap: 10px; cursor: pointer; flex: 1; min-width: 0; }
+    .passport-check-label input { width: 18px; height: 18px; accent-color: var(--green); cursor: pointer; flex-shrink: 0; }
+    .done-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #ffffff;
+      border: 2px solid var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .needed-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    /* BAGGAGE */
+    .bag-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #ffffff;
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      padding: 4px;
+      border-radius: 13px;
+      gap: 4px;
+    }
+    .mode-btn {
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .mode-btn.active { background: var(--lilac); border-color: var(--ink); box-shadow: 2px 2px 0 #141414; }
+    .input-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin: 16px 0; }
+    .field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .result-box { padding: 14px 16px; border-radius: 14px; font-size: 13px; font-weight: 600; border: var(--border); box-shadow: var(--shadow-sm); }
+    .result-ok { background: var(--mint); color: var(--green-dark); }
+    .result-err { background: var(--red-bg); color: var(--red); }
+
+    /* CAMPUS CHEAT SHEET */
+    .tip-tile { border: var(--border); border-radius: 16px; padding: 15px; box-shadow: var(--shadow-sm); font-size: 13px; }
+    .tip-blue { background: #dbeafe; }
+    .tip-gold { background: #fef08a; }
+    .tip-lime { background: #ecfccb; }
+
+    /* CHECKLIST */
+    .check-group { background: var(--paper); border: var(--border); border-radius: 16px; padding: 16px; box-shadow: var(--shadow-sm); }
+    .check-group h4 { margin: 0 0 12px; font-size: 15px; font-weight: 700; }
+    .check-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .check-row:last-child { margin-bottom: 0; }
+    .check-label { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; font-weight: 600; cursor: pointer; flex: 1; }
+    .check-label input { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--blue); cursor: pointer; flex-shrink: 0; }
+    .check-label input:checked + span { text-decoration: line-through; color: var(--muted); }
+
+    .celebrate {
+      display: none;
+      background: var(--lime);
+      border: var(--border-lg);
+      box-shadow: var(--shadow);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 18px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .celebrate.show { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+
+    .custom-form { display: flex; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 2px dashed var(--ink); }
+    .custom-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: var(--paper);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    footer { text-align: center; font-size: 12px; font-weight: 600; color: var(--ink); margin-top: 28px; }
+    .footer-pill {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 #141414;
+    }
+
+    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+    @media (max-width: 640px) {
+      .sticker-date, .sticker-tram { position: static; transform: none; }
+      .hero-art-stickers { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+      .stepper-card { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pop-ribbon"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- FLOATING COACH SIDEBAR BUTTON -->
+  <button id="coach-fab" class="coach-fab" type="button" onclick="openCoachDrawer()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+    </svg>
+    <span id="coach-fab-label">Coach Login</span>
+  </button>
+
+  <!-- COACH SIDEBAR DRAWER -->
+  <div id="drawer-backdrop" class="drawer-backdrop" onclick="closeCoachDrawer()"></div>
+  <aside id="coach-drawer" class="coach-drawer" aria-label="Coach sidebar">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-kicker">Lisbon 2027 · Staff Access</div>
+        <div class="drawer-title">Team Coach Panel</div>
+      </div>
+      <button type="button" class="drawer-close" onclick="closeCoachDrawer()" aria-label="Close sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Logged-out Login Form -->
+    <div id="coach-login-view" class="drawer-body">
+      <div class="coach-login-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div class="coach-icon-circle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <span class="sticker-badge sb-gold" style="margin:0;">Coaches Only</span>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 4px; font-size:20px;">Coach Sign In</h3>
+          <p class="label-muted" style="margin:0; font-size:13px; line-height:1.5;">
+            View live passport completion across all 39 students, copy the still-missing list, export CSV, and unlock all 5 onboarding steps.
+          </p>
+        </div>
+
+        <form id="coach-login-form" onsubmit="handleCoachLogin(event)" style="display:flex; flex-direction:column; gap:12px;">
+          <label style="font-size:12px; font-weight:600; color:var(--ink);">
+            Passcode
+            <div class="pass-wrap">
+              <input id="coach-pass-input" type="password" autocomplete="current-password" placeholder="Enter coach passcode" />
+              <button type="button" class="pass-toggle" onclick="togglePassVis()" aria-label="Show or hide passcode" title="Show or hide passcode">
+                <svg id="pass-eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </label>
+          <div id="coach-login-err" class="coach-login-err">Incorrect passcode. Please try again.</div>
+          <button type="submit" class="btn btn-blue" style="width:100%; padding:12px 16px;">Sign In</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Logged-in Live Tracker -->
+    <div id="coach-dashboard-view" class="drawer-body" style="display:none;">
+      <div style="display:flex; align-items:center; gap:7px; font-size:12px; font-weight:600;">
+        <span class="status-dot" id="coach-live-dot"></span>
+        <span id="coach-db-pill" style="color:#15803d;">Live database synced</span>
+      </div>
+
+      <div class="coach-stat-grid">
+        <div class="coach-stat-tile" style="background:#fee2e2; color:#991b1b;">
+          <div class="coach-stat-num" id="coach-stat-missing">39</div>
+          <div class="coach-stat-lbl">Still Missing</div>
+        </div>
+        <div class="coach-stat-tile" style="background:var(--mint); color:var(--green-dark);">
+          <div class="coach-stat-num" id="coach-stat-done">0</div>
+          <div class="coach-stat-lbl">Completed</div>
+        </div>
+      </div>
+
+      <div style="width:100%; height:11px; border-radius:999px; background:#ffffff; border:2px solid var(--ink); overflow:hidden;">
+        <div id="coach-bar-fill" style="height:100%; width:0%; background:#22c55e; transition:width 0.3s ease;"></div>
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-gold btn-xs" style="flex:1; padding:9px 10px; font-size:12px;" onclick="copyMissingList(this)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          Copy Missing
+        </button>
+        <button type="button" class="btn btn-lime btn-xs" style="flex:1; padding:9px 10px; font-size:12px;" onclick="downloadCoachCsv()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Export CSV
+        </button>
+      </div>
+
+      <div class="coach-segmented">
+        <button type="button" class="coach-seg-btn active" id="cflt-missing" onclick="setCoachFilter('missing')">Missing (39)</button>
+        <button type="button" class="coach-seg-btn" id="cflt-done" onclick="setCoachFilter('done')">Done (0)</button>
+        <button type="button" class="coach-seg-btn" id="cflt-all" onclick="setCoachFilter('all')">All (39)</button>
+      </div>
+
+      <div class="coach-search-wrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="coach-search" type="text" placeholder="Filter by student name or booking ref..." oninput="renderCoachSidebar()" />
+      </div>
+
+      <div id="coach-student-list" class="coach-student-list"></div>
+    </div>
+
+    <div id="coach-drawer-foot" class="drawer-foot" style="display:none;">
+      <span style="font-weight:600; color:var(--muted);">All 5 steps unlocked</span>
+      <button type="button" class="btn btn-white btn-xs" onclick="handleCoachLogout()">Sign Out</button>
+    </div>
+  </aside>
+
+  <div class="container">
+    <!-- HERO -->
+    <header class="hero-card">
+      <div class="hero-art-wrap">
+        <img class="hero-art" src="lisbon-hero.jpg" alt="Lisbon Learning Journey editorial illustration showing ANJOS and LISBOA street signs, Tram 28, Pastel de Nata, and students" />
+      </div>
+
+      <div class="hero-body">
+        <div class="hero-stickers">
+          <span class="sticker-date">🇵🇹 3 – 23 Jan 2027 · 3 Weeks</span>
+          <span class="sticker-tram">🚃 LACS Anjos · TAP Air Portugal</span>
+        </div>
+        <div class="hero-top">
+          <div>
+            <h1 class="hero-title">Lisbon Student Onboarding</h1>
+            <p class="hero-sub">Follow the 5 quick steps below so you're 100% ready for takeoff—don't skip Step 1!</p>
+          </div>
+          <button id="start-next-btn" class="btn btn-gold" type="button" onclick="jumpToNextIncomplete()">🚀 Continue My Setup →</button>
+        </div>
+
+        <div class="hero-grid">
+          <div class="pop-stat-box">
+            <div class="stat-head">
+              <span>✈️ Takeoff Countdown</span>
+              <span>3 Jan · 13:40</span>
+            </div>
+            <div class="countdown-grid">
+              <div class="cd-cell"><div class="cd-num" id="cd-days">--</div><div class="cd-lbl">Days</div></div>
+              <div class="cd-cell"><div class="cd-num" id="cd-hours">--</div><div class="cd-lbl">Hours</div></div>
+              <div class="cd-cell"><div class="cd-num" id="cd-mins">--</div><div class="cd-lbl">Min</div></div>
+              <div class="cd-cell"><div class="cd-num" id="cd-secs">--</div><div class="cd-lbl">Sec</div></div>
+            </div>
+          </div>
+
+          <div class="pop-stat-box">
+            <div class="stat-head">
+              <span>🎯 Onboarding Progress</span>
+              <span id="onboard-pct">0 / 5 steps</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="onboard-bar" style="width: 0%"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700;">
+              <span id="onboard-msg">Start with Step 1: Passport details!</span>
+              <button type="button" onclick="resetOnboarding()" style="background:none;border:none;color:var(--muted);font-weight:700;cursor:pointer;font-size:11px;padding:0;text-decoration:underline;">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- STICKY 5-STEP ONBOARDING BAR -->
+    <nav class="stepper-card" aria-label="Onboarding steps">
+      <div class="stepper-grid">
+        <button class="step-pill active" data-step="1" type="button" onclick="goStep(1)">
+          <span class="step-num" id="snum-1">1</span>
+          <span class="step-meta">
+            <span class="step-kicker">Step 1 · Required</span>
+            <span class="step-name">🪪 Passport</span>
+          </span>
+        </button>
+        <button class="step-pill" data-step="2" type="button" onclick="goStep(2)">
+          <span class="step-num" id="snum-2">2</span>
+          <span class="step-meta">
+            <span class="step-kicker">Step 2</span>
+            <span class="step-name">✈️ Flights</span>
+          </span>
+        </button>
+        <button class="step-pill" data-step="3" type="button" onclick="goStep(3)">
+          <span class="step-num" id="snum-3">3</span>
+          <span class="step-meta">
+            <span class="step-kicker">Step 3</span>
+            <span class="step-name">🧳 Baggage</span>
+          </span>
+        </button>
+        <button class="step-pill" data-step="4" type="button" onclick="goStep(4)">
+          <span class="step-num" id="snum-4">4</span>
+          <span class="step-meta">
+            <span class="step-kicker">Step 4</span>
+            <span class="step-name">📍 Lisbon</span>
+          </span>
+        </button>
+        <button class="step-pill" data-step="5" type="button" onclick="goStep(5)">
+          <span class="step-num" id="snum-5">5</span>
+          <span class="step-meta">
+            <span class="step-kicker">Step 5</span>
+            <span class="step-name">✅ Checklist</span>
+          </span>
+        </button>
+      </div>
+      <div id="lock-toast" class="lock-toast">
+        🔒 Complete <strong>Step 1 (Passport Details)</strong> first to unlock Flights, Baggage, Lisbon &amp; Checklist!
+      </div>
+    </nav>
+
+    <!-- ==================== STEP 1: PASSPORT & BOOKING ==================== -->
+    <section id="step-1" class="step-panel active">
+      <div class="step-banner sb-theme-1">
+        <div>
+          <span class="sticker-badge sb-coral">Step 1 of 5 · Mandatory</span>
+          <h2 style="margin:2px 0 4px; font-size:24px;">Submit Your Passport Details on TAP</h2>
+          <div style="font-size:13px; font-weight:700;">
+            Make sure you fill in your passport data—<strong>otherwise you won't be able to check in!</strong>
+          </div>
+        </div>
+        <a class="btn btn-coral btn-lg" href="https://myb.flytap.com/my-bookings" target="_blank" rel="noopener noreferrer">
+          Open myb.flytap.com ↗
+        </a>
+      </div>
+
+      <div class="card">
+        <div class="howto-box">
+          <h3 class="howto-title">How to complete Step 1 &amp; unlock the rest of the guide:</h3>
+          <div class="howto-grid">
+            <div class="howto-item howto-item-1">
+              <span class="howto-num">1</span>
+              <div>Search or click <strong>your name</strong> below to get your <strong>Booking Reference &amp; Surname</strong>.</div>
+            </div>
+            <div class="howto-item howto-item-2">
+              <span class="howto-num">2</span>
+              <div>Click the TAP link to enter your passport details on <strong>myb.flytap.com/my-bookings</strong>.</div>
+            </div>
+            <div class="howto-item howto-item-3">
+              <span class="howto-num">3</span>
+              <div>Confirm below — your name turns <strong>green</strong> and <strong>Steps 2–5 unlock</strong>!</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="db-status-bar">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <span id="db-sync-badge" style="font-weight:600; color:var(--muted);">⏳ Connecting to shared database...</span>
+            <span id="passport-overall-count" style="font-weight:600;">0 / 39 completed</span>
+          </div>
+          <div style="width:100%; height:12px; border-radius:999px; background:#ffffff; border:2px solid var(--ink); overflow:hidden;">
+            <div id="passport-overall-bar" style="height:100%; width:0%; background:#22c55e; transition:width 0.3s ease;"></div>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="student-search" class="search-input" type="text" placeholder="Type your name to select yourself and get your Booking Reference & Surname..." oninput="renderPassportLookup()" />
+        </div>
+
+        <div id="active-student-box" class="active-student-box"></div>
+
+        <div id="search-results"></div>
+      </div>
+
+      <div id="booking-groups-grid" class="grid-2"></div>
+
+      <div class="step-footer" id="step-1-footer">
+        <div id="step-1-lock-note" style="font-size:13px; font-weight:600; color:#991b1b;">
+          🔒 Select your name above, open TAP to submit your passport, and confirm to unlock Steps 2–5.
+        </div>
+        <button type="button" id="step-1-next-btn" class="btn btn-blue btn-lg" disabled onclick="goStep(2)">
+          🔒 Complete Step 1 First
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 2: FLIGHTS ==================== -->
+    <section id="step-2" class="step-panel">
+      <div class="step-banner sb-theme-2">
+        <div>
+          <span class="sticker-badge sb-blue">Step 2 of 5 · Flights</span>
+          <h2 style="margin:2px 0 4px; font-size:24px;">Save Your TAP Air Portugal Flight Times</h2>
+          <div style="font-size:13px; font-weight:700;">
+            Arrive at the airport at least <strong>2 hours early</strong>. Online check-in opens <strong>36 hours</strong> before departure.
+          </div>
+        </div>
+        <button id="download-ics-btn" class="btn btn-gold btn-lg" type="button">📅 Add Flights to Calendar (.ics)</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="boarding-pass">
+          <div class="bp-head bp-head-out"><span>OUTBOUND · SUN, 3 JAN 2027</span><span>TAP AIR PORTUGAL</span></div>
+          <div class="bp-body">
+            <div class="route-row">
+              <div>
+                <div class="iata">AMS</div>
+                <div class="city">Amsterdam</div>
+                <div class="time">13:40</div>
+                <div class="tz">CET (UTC+1)</div>
+              </div>
+              <div class="flight-line">
+                <div>3h 10m</div>
+                <div class="flight-track">✈️</div>
+                <div>Direct</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="iata">LIS</div>
+                <div class="city">Lisbon</div>
+                <div class="time">15:50</div>
+                <div class="tz">WET (UTC+0)</div>
+              </div>
+            </div>
+            <div class="bp-foot">
+              <div>
+                <div class="label-muted">Arrive at Schiphol by</div>
+                <span class="warn-pill-inline">11:40 (2 hrs prior)</span>
+              </div>
+              <div>
+                <div class="label-muted">Online check-in opens</div>
+                <div style="font-weight:600; margin-top:4px; font-size:13px;">2 Jan · 01:40 CET</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="boarding-pass">
+          <div class="bp-head bp-head-ret"><span>RETURN · SAT, 23 JAN 2027</span><span>TAP AIR PORTUGAL</span></div>
+          <div class="bp-body">
+            <div class="route-row">
+              <div>
+                <div class="iata">LIS</div>
+                <div class="city">Lisbon</div>
+                <div class="time">12:50</div>
+                <div class="tz">WET (UTC+0)</div>
+              </div>
+              <div class="flight-line">
+                <div>3h 10m</div>
+                <div class="flight-track">✈️</div>
+                <div>Direct</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="iata">AMS</div>
+                <div class="city">Amsterdam</div>
+                <div class="time">17:00</div>
+                <div class="tz">CET (UTC+1)</div>
+              </div>
+            </div>
+            <div class="bp-foot">
+              <div>
+                <div class="label-muted">Arrive at Lisbon Airport by</div>
+                <span class="warn-pill-inline">10:50 (2 hrs prior)</span>
+              </div>
+              <div>
+                <div class="label-muted">Online check-in opens</div>
+                <div style="font-weight:600; margin-top:4px; font-size:13px;">22 Jan · 00:50 WET</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; font-size:13px;">
+        <div>🕒 <strong>Time Zone Note:</strong> Lisbon is <strong>1 hour behind</strong> Amsterdam. All flight times above are local times.</div>
+        <div style="display:flex; gap:8px; font-variant-numeric:tabular-nums;">
+          <span class="cred-pill" style="background:var(--gold);">AMS <strong id="clock-ams">--:--</strong></span>
+          <span class="cred-pill" style="background:var(--lime);">LIS <strong id="clock-lis">--:--</strong></span>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button type="button" class="btn btn-white" onclick="goStep(1)">← Back to Step 1</button>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+          <label class="confirm-check">
+            <input type="checkbox" id="step-check-2" onchange="toggleStepComplete(2, this.checked)" />
+            <span>Got my flight &amp; airport times!</span>
+          </label>
+          <button type="button" class="btn btn-lilac btn-lg" onclick="completeAndNext(2)">
+            Complete Step 2 → Baggage Limits
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 3: BAGGAGE ==================== -->
+    <section id="step-3" class="step-panel">
+      <div class="step-banner sb-theme-3">
+        <div>
+          <span class="sticker-badge sb-lilac">Step 3 of 5 · Baggage</span>
+          <h2 style="margin:2px 0 4px; font-size:24px;">Check Your Cabin Baggage Limits</h2>
+          <div style="font-size:13px; font-weight:700;">
+            Cabin baggage only is included (<strong>10 kg + 2 kg</strong>). Measure your bags now so there are no gate surprises!
+          </div>
+        </div>
+        <a class="btn btn-white" href="https://myb.flytap.com/my-bookings" target="_blank" rel="noopener noreferrer">Add Checked Bag on TAP ↗</a>
+      </div>
+
+      <div class="grid-2">
+        <div class="bag-card" style="background:#fefce8;">
+          <svg width="64" height="80" viewBox="0 0 64 80" fill="none">
+            <path d="M23 16V9a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v7" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
+            <rect x="11" y="16" width="42" height="52" rx="8" fill="#f9bd38" stroke="#141414" stroke-width="3"/>
+            <line x1="22" y1="26" x2="22" y2="58" stroke="#141414" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="32" y1="26" x2="32" y2="58" stroke="#141414" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="42" y1="26" x2="42" y2="58" stroke="#141414" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="20" cy="72" r="4" fill="#3b8ce8" stroke="#141414" stroke-width="2.5"/>
+            <circle cx="44" cy="72" r="4" fill="#3b8ce8" stroke="#141414" stroke-width="2.5"/>
+          </svg>
+          <div>
+            <span class="sticker-badge sb-gold">Included</span>
+            <h3 style="margin:0 0 4px; font-size:19px;">Hand Baggage</h3>
+            <div style="font-size:13px; font-weight:700;">Max weight: 10 kg</div>
+            <div style="font-size:13px; font-weight:700;">Max size: 55 × 40 × 25 cm</div>
+            <div class="label-muted">Overhead bin carry-on</div>
+          </div>
+        </div>
+
+        <div class="bag-card" style="background:#fdf4ff;">
+          <svg width="64" height="80" viewBox="0 0 64 80" fill="none">
+            <path d="M23 23v-6a9 9 0 0 1 18 0v6" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
+            <rect x="13" y="23" width="38" height="45" rx="11" fill="#e796f7" stroke="#141414" stroke-width="3"/>
+            <rect x="20" y="39" width="24" height="18" rx="5" fill="#c8ec4a" stroke="#141414" stroke-width="2.5"/>
+            <line x1="25" y1="45" x2="39" y2="45" stroke="#141414" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <span class="sticker-badge sb-lilac">Included</span>
+            <h3 style="margin:0 0 4px; font-size:19px;">Personal Item</h3>
+            <div style="font-size:13px; font-weight:700;">Max weight: 2 kg</div>
+            <div style="font-size:13px; font-weight:700;">Max size: 40 × 30 × 15 cm</div>
+            <div class="label-muted">Fits under the seat in front</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <h3 style="margin:0; font-size:20px;">Does My Bag Fit?</h3>
+            <div class="label-muted">Enter your bag dimensions (including wheels &amp; handles) to check TAP limits.</div>
+          </div>
+          <div class="mode-switch">
+            <button type="button" id="mode-hand" class="mode-btn active" onclick="setBagMode('hand')">Hand Bag (10 kg)</button>
+            <button type="button" id="mode-personal" class="mode-btn" onclick="setBagMode('personal')">Personal Item (2 kg)</button>
+          </div>
+        </div>
+
+        <div class="input-grid">
+          <div class="field"><label for="bag-h">Height (cm)</label><input id="bag-h" type="number" value="53" oninput="checkBag()" /></div>
+          <div class="field"><label for="bag-w">Width (cm)</label><input id="bag-w" type="number" value="38" oninput="checkBag()" /></div>
+          <div class="field"><label for="bag-d">Depth (cm)</label><input id="bag-d" type="number" value="22" oninput="checkBag()" /></div>
+          <div class="field"><label for="bag-kg">Weight (kg)</label><input id="bag-kg" type="number" step="0.5" value="8.5" oninput="checkBag()" /></div>
+        </div>
+
+        <div id="bag-result" class="result-box result-ok"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0; background:#ecfccb;">
+          <h4 style="margin:0 0 6px; font-size:16px;">🛍️ Need Extra Luggage?</h4>
+          <p style="margin:0; font-size:13px; font-weight:600;">
+            Packing for 3 weeks in winter can be snug! You can buy checked baggage independently on <a href="https://myb.flytap.com/my-bookings" target="_blank" rel="noopener noreferrer" style="color:var(--blue); font-weight:600;">myb.flytap.com</a>—booking online early is much cheaper than at the airport.
+          </p>
+        </div>
+        <div class="card" style="margin-bottom:0; background:#dbeafe;">
+          <h4 style="margin:0 0 6px; font-size:16px;">🧴 Liquids Rule Reminder</h4>
+          <p style="margin:0; font-size:13px; font-weight:600;">
+            If flying with cabin baggage only, all liquids, gels, and aerosols must be in containers of <strong>max. 100 ml</strong> each inside one clear, resealable 1-litre bag.
+          </p>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button type="button" class="btn btn-white" onclick="goStep(2)">← Back to Step 2</button>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+          <label class="confirm-check">
+            <input type="checkbox" id="step-check-3" onchange="toggleStepComplete(3, this.checked)" />
+            <span>Checked my baggage limits!</span>
+          </label>
+          <button type="button" class="btn btn-gold btn-lg" onclick="completeAndNext(3)">
+            Complete Step 3 → Campus &amp; Lisbon
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 4: CAMPUS & LISBON ==================== -->
+    <section id="step-4" class="step-panel">
+      <div class="step-banner sb-theme-4">
+        <div>
+          <span class="sticker-badge sb-gold">Step 4 of 5 · Destination</span>
+          <h2 style="margin:2px 0 4px; font-size:24px;">Meet LACS Anjos &amp; Lisbon in January</h2>
+          <div style="font-size:13px; font-weight:700;">
+            Save our campus address and see what to expect for weather, shoes, and getting around.
+          </div>
+        </div>
+        <a class="btn btn-blue" href="https://www.google.com/maps/search/?api=1&query=LACS+Anjos+Rua+Febo+Moniz+27B+Lisbon" target="_blank" rel="noopener noreferrer">Open LACS on Maps ↗</a>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0; background:#fffbeb; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div>
+            <span class="sticker-badge sb-gold">📍 Classes &amp; Workshops</span>
+            <h3 style="margin:2px 0 8px; font-size:22px;">LACS Anjos</h3>
+            <p style="margin:0 0 8px; font-size:14px; font-weight:700;">
+              Rua Febo Moniz 27B<br />
+              1150-152 Lisbon, Portugal
+            </p>
+            <p class="label-muted" style="margin:0; font-size:13px;">
+              All classes and learning activities take place at this creative hub in Lisbon's vibrant Anjos neighborhood.
+            </p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-blue" onclick="copyText('LACS Anjos, Rua Febo Moniz 27B, 1150-152 Lisbon, Portugal', this, 'Copy Address')">Copy Address</button>
+            <a class="btn btn-white" href="https://www.lacs.pt/en/" target="_blank" rel="noopener noreferrer">lacs.pt ↗</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0; background:#fdf4ff; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div>
+            <span class="sticker-badge sb-lilac">🏠 Coming Soon</span>
+            <h3 style="margin:2px 0 8px; font-size:22px;">Accommodation</h3>
+            <p style="margin:0; font-size:13px; font-weight:600;">
+              Accommodation details—including the address and practical check-in arrangements—are currently being finalized.
+            </p>
+          </div>
+          <div style="background:#ffffff; border:2px solid var(--ink); border-radius:12px; padding:12px; font-size:12px; font-weight:700;">
+            ✨ We'll share all accommodation details as soon as everything is confirmed!
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 14px; font-size:20px;">Lisbon in January — Quick Cheat Sheet</h3>
+        <div class="grid-4">
+          <div class="tip-tile tip-blue"><strong>🌤️ Mild &amp; Breezy</strong><div style="margin-top:4px; font-weight:600;">10–16°C with sun &amp; occasional rain. Bring layers &amp; a rain jacket.</div></div>
+          <div class="tip-tile" style="background:#ffedd5;"><strong>👟 7 Hills &amp; Tiles</strong><div style="margin-top:4px; font-weight:600;">Cobblestones get slick when wet—pack comfy shoes with grip!</div></div>
+          <div class="tip-tile tip-gold"><strong>💶 Euro &amp; Plugs</strong><div style="margin-top:4px; font-weight:600;">Euro (€) &amp; EU Type F power plugs—same as the Netherlands.</div></div>
+          <div class="tip-tile tip-lime"><strong>🚇 Metro Access</strong><div style="margin-top:4px; font-weight:600;">LACS Anjos is right near Anjos &amp; Intendente metro (Green Line).</div></div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button type="button" class="btn btn-white" onclick="goStep(3)">← Back to Step 3</button>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+          <label class="confirm-check">
+            <input type="checkbox" id="step-check-4" onchange="toggleStepComplete(4, this.checked)" />
+            <span>Saved LACS Anjos &amp; Lisbon tips!</span>
+          </label>
+          <button type="button" class="btn btn-lime btn-lg" onclick="completeAndNext(4)">
+            Complete Step 4 → Final Checklist
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 5: CHECKLIST & FINISH ==================== -->
+    <section id="step-5" class="step-panel">
+      <div class="step-banner sb-theme-5">
+        <div>
+          <span class="sticker-badge sb-lime">Step 5 of 5 · Final Prep</span>
+          <h2 style="margin:2px 0 4px; font-size:24px;">Your Pre-Departure Packing Checklist</h2>
+          <div style="font-size:13px; font-weight:700;">
+            Tick off items as you pack—your checklist saves automatically on your device.
+          </div>
+        </div>
+        <button type="button" class="btn btn-white" onclick="resetChecklist()">Reset Checklist</button>
+      </div>
+
+      <div id="celebrate" class="celebrate">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span style="font-size:28px;">🎉</span>
+          <div>
+            <div style="font-size:16px;">Tudo pronto! You're 100% onboarded for Lisbon!</div>
+            <div style="font-size:12px; font-weight:600;">See you at Schiphol Airport on Sunday, 3 January 2027 by 11:40!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:600; margin-bottom:6px;">
+          <span id="cl-status">Let's get packed for Lisbon!</span>
+          <span id="cl-pct">0%</span>
+        </div>
+        <div class="progress-track" style="height:16px; margin-bottom:18px;">
+          <div id="cl-bar" style="height:100%; width:0%; background:var(--lime); transition:width 0.3s ease;"></div>
+        </div>
+
+        <div id="cl-groups" class="grid-2" style="margin-bottom:0;"></div>
+
+        <form id="custom-form" class="custom-form">
+          <input id="custom-input" type="text" placeholder="Add your own item (e.g. Sunglasses, camera, umbrella...)" />
+          <button type="submit" class="btn btn-gold">+ Add</button>
+        </form>
+      </div>
+
+      <div class="step-footer">
+        <button type="button" class="btn btn-white" onclick="goStep(4)">← Back to Step 4</button>
+        <button type="button" class="btn btn-green btn-lg" onclick="finishOnboarding()">
+          🎉 Finish Onboarding!
+        </button>
+      </div>
+    </section>
+
+    <footer>
+      <span class="footer-pill">🇵🇹 Lisbon Learning Journey 2027</span>
+    </footer>
+  </div>
+
+  <script>
+    // --- COACH LOGIN & SIDEBAR STATE ---
+    const COACH_PASSCODE = 'lisbon2027';
+    const COACH_SESSION_KEY = 'lisbon_lj_2027_coach_auth';
+    let isCoachSignedIn = false;
+    let coachFilter = 'missing';
+    try {
+      isCoachSignedIn = sessionStorage.getItem(COACH_SESSION_KEY) === '1';
+    } catch (e) {}
+
+    function openCoachDrawer() {
+      document.getElementById('drawer-backdrop').classList.add('open');
+      document.getElementById('coach-drawer').classList.add('open');
+      updateCoachViews();
+      if (!isCoachSignedIn) {
+        setTimeout(() => {
+          const inp = document.getElementById('coach-pass-input');
+          if (inp) inp.focus();
+        }, 160);
+      }
+    }
+
+    function closeCoachDrawer() {
+      document.getElementById('drawer-backdrop').classList.remove('open');
+      document.getElementById('coach-drawer').classList.remove('open');
+    }
+
+    function handleCoachLogin(e) {
+      e.preventDefault();
+      const inp = document.getElementById('coach-pass-input');
+      const err = document.getElementById('coach-login-err');
+      const val = (inp.value || '').trim().toLowerCase();
+      if (val === COACH_PASSCODE) {
+        isCoachSignedIn = true;
+        try { sessionStorage.setItem(COACH_SESSION_KEY, '1'); } catch (ex) {}
+        inp.value = '';
+        err.classList.remove('show');
+        updateCoachViews();
+        updateStepperUI();
+      } else {
+        err.classList.add('show');
+        inp.focus();
+      }
+    }
+
+    function handleCoachLogout() {
+      isCoachSignedIn = false;
+      try { sessionStorage.removeItem(COACH_SESSION_KEY); } catch (ex) {}
+      updateCoachViews();
+      if (currentStep > 1 && !completedSteps[1]) goStep(1);
+      else updateStepperUI();
+    }
+
+    function setCoachFilter(flt) {
+      coachFilter = flt;
+      ['missing', 'done', 'all'].forEach(f => {
+        const b = document.getElementById('cflt-' + f);
+        if (b) b.classList.toggle('active', f === flt);
+      });
+      renderCoachSidebar();
+    }
+
+    function togglePassVis() {
+      const inp = document.getElementById('coach-pass-input');
+      if (!inp) return;
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function updateCoachViews() {
+      const loginView = document.getElementById('coach-login-view');
+      const dashView = document.getElementById('coach-dashboard-view');
+      const foot = document.getElementById('coach-drawer-foot');
+      const fab = document.getElementById('coach-fab');
+      const fabLabel = document.getElementById('coach-fab-label');
+      if (loginView) loginView.style.display = isCoachSignedIn ? 'none' : 'flex';
+      if (dashView) dashView.style.display = isCoachSignedIn ? 'flex' : 'none';
+      if (foot) foot.style.display = isCoachSignedIn ? 'flex' : 'none';
+      if (fab) fab.classList.toggle('signed-in', isCoachSignedIn);
+      if (fabLabel && !isCoachSignedIn) fabLabel.textContent = 'Coach Login';
+      if (isCoachSignedIn) renderCoachSidebar();
+    }
+
+    // --- ONBOARDING STEPPER STATE ---
+    const ONBOARD_KEY = 'lisbon_lj_2027_onboarding_steps_v1';
+    let currentStep = 1;
+    let completedSteps = { 1: false, 2: false, 3: false, 4: false, 5: false };
+    try {
+      const savedSteps = JSON.parse(localStorage.getItem(ONBOARD_KEY));
+      if (savedSteps && typeof savedSteps === 'object') {
+        completedSteps = Object.assign(completedSteps, savedSteps);
+      }
+    } catch (e) {}
+
+    function saveOnboarding() {
+      try { localStorage.setItem(ONBOARD_KEY, JSON.stringify(completedSteps)); } catch (e) {}
+    }
+
+    function updateStepperUI() {
+      const unlocked = isCoachSignedIn || !!completedSteps[1];
+      let doneCount = 0;
+      for (let i = 1; i <= 5; i++) {
+        const pill = document.querySelector(`.step-pill[data-step="${i}"]`);
+        const numEl = document.getElementById('snum-' + i);
+        const cb = document.getElementById('step-check-' + i);
+        const isDone = !!completedSteps[i];
+        const isLocked = i > 1 && !unlocked;
+        if (isDone) doneCount++;
+
+        pill.classList.toggle('active', i === currentStep);
+        pill.classList.toggle('done', isDone && i !== currentStep && !isLocked);
+        pill.classList.toggle('locked', isLocked);
+        numEl.textContent = isLocked ? '🔒' : (isDone ? '✓' : String(i));
+        if (cb) cb.checked = isDone;
+      }
+
+      const step1Note = document.getElementById('step-1-lock-note');
+      const step1NextBtn = document.getElementById('step-1-next-btn');
+      if (step1Note && step1NextBtn) {
+        if (unlocked) {
+          step1Note.style.color = '#14532d';
+          step1Note.innerHTML = '🔓 <strong>Step 1 complete!</strong> Steps 2–5 are now unlocked.';
+          step1NextBtn.disabled = false;
+          step1NextBtn.textContent = 'Continue to Step 2: Flights →';
+        } else {
+          step1Note.style.color = '#991b1b';
+          step1Note.innerHTML = '🔒 Select your name above, open TAP to submit your passport, and confirm to unlock Steps 2–5.';
+          step1NextBtn.disabled = true;
+          step1NextBtn.textContent = '🔒 Complete Step 1 First';
+        }
+      }
+
+      const pct = Math.round((doneCount / 5) * 100);
+      document.getElementById('onboard-pct').textContent = `${doneCount} / 5 steps`;
+      document.getElementById('onboard-bar').style.width = pct + '%';
+
+      const msg = document.getElementById('onboard-msg');
+      const heroBtn = document.getElementById('start-next-btn');
+      if (!unlocked) {
+        msg.textContent = '🔒 Steps 2–5 unlock once you finish Step 1!';
+        heroBtn.textContent = '🪪 Complete Step 1 First →';
+      } else if (doneCount < 5) {
+        const nextStep = [1, 2, 3, 4, 5].find(i => !completedSteps[i]) || 5;
+        const labels = { 1: 'Passport', 2: 'Flights', 3: 'Baggage', 4: 'Lisbon', 5: 'Checklist' };
+        msg.textContent = `🔓 Unlocked! Up next: Step ${nextStep} (${labels[nextStep]})`;
+        heroBtn.textContent = `🚀 Go to Step ${nextStep} →`;
+      } else {
+        msg.textContent = '🎉 All 5 steps complete — ready for Lisbon!';
+        heroBtn.textContent = '🎉 You Are All Set!';
+      }
+
+      document.getElementById('celebrate').classList.toggle('show', doneCount === 5);
+    }
+
+    let toastTimer = null;
+    function showLockWarning(stepNum) {
+      const pill = document.querySelector(`.step-pill[data-step="${stepNum}"]`);
+      const toast = document.getElementById('lock-toast');
+      if (pill) {
+        pill.classList.remove('shake');
+        void pill.offsetWidth;
+        pill.classList.add('shake');
+      }
+      if (toast) {
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 3600);
+      }
+    }
+
+    function goStep(stepNum) {
+      if (stepNum > 1 && !isCoachSignedIn && !completedSteps[1]) {
+        showLockWarning(stepNum);
+        return;
+      }
+      currentStep = stepNum;
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById('step-' + i).classList.toggle('active', i === stepNum);
+      }
+      const toast = document.getElementById('lock-toast');
+      if (toast) toast.classList.remove('show');
+      updateStepperUI();
+      const stepper = document.querySelector('.stepper-card');
+      if (stepper) stepper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function toggleStepComplete(stepNum, isChecked) {
+      completedSteps[stepNum] = !!isChecked;
+      saveOnboarding();
+      updateStepperUI();
+    }
+
+    function completeAndNext(stepNum) {
+      completedSteps[stepNum] = true;
+      saveOnboarding();
+      goStep(Math.min(5, stepNum + 1));
+    }
+
+    function downloadCoachCsv() {
+      const rows = [['Group', 'Booking Ref', 'Surname', 'Student Name', 'Status']];
+      BOOKING_GROUPS.forEach((g, idx) => {
+        g.students.forEach((name, sIdx) => {
+          const done = !!passportDone[g.ref + '_' + sIdx];
+          rows.push([`Group ${idx + 1}`, g.ref, g.surname, name, done ? 'Done' : 'Missing']);
+        });
+      });
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'lisbon-passport-status.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function finishOnboarding() {
+      completedSteps = { 1: true, 2: true, 3: true, 4: true, 5: true };
+      saveOnboarding();
+      updateStepperUI();
+      confetti();
+      document.getElementById('celebrate').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function jumpToNextIncomplete() {
+      if (!completedSteps[1]) {
+        goStep(1);
+        const inp = document.getElementById('student-search');
+        if (inp) setTimeout(() => inp.focus(), 200);
+        return;
+      }
+      const nextStep = [1, 2, 3, 4, 5].find(i => !completedSteps[i]) || 5;
+      goStep(nextStep);
+    }
+
+    function resetOnboarding() {
+      completedSteps = { 1: false, 2: false, 3: false, 4: false, 5: false };
+      selectedStudentId = null;
+      tapOpenedFor = {};
+      saveOnboarding();
+      renderPassportLookup();
+      goStep(1);
+    }
+
+    function copyText(text, btn, defaultLabel) {
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      const prev = defaultLabel || btn.textContent;
+      btn.textContent = '✓ Copied!';
+      setTimeout(() => { btn.textContent = prev; }, 1600);
+    }
+
+    // Countdown & Clocks
+    const depUtc = new Date('2027-01-03T12:40:00Z').getTime();
+    function tick() {
+      const diff = Math.max(0, depUtc - Date.now());
+      document.getElementById('cd-days').textContent = Math.floor(diff / 86400000);
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      const now = new Date();
+      try {
+        document.getElementById('clock-ams').textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit' }).format(now);
+        document.getElementById('clock-lis').textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', hour: '2-digit', minute: '2-digit' }).format(now);
+      } catch (e) {}
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // ICS Export
+    document.getElementById('download-ics-btn').addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lisbon Learning Journey 2027//EN',
+        'BEGIN:VEVENT', 'UID:lisbon-out-2027@lj', 'DTSTART:20270103T124000Z', 'DTEND:20270103T155000Z',
+        'SUMMARY:Flight AMS -> LIS (TAP Air Portugal)',
+        'DESCRIPTION:Arrive at Schiphol Airport by 11:40 CET. Make sure passport details are added on https://myb.flytap.com/my-bookings before check-in (opens 36h prior).',
+        'LOCATION:Amsterdam Airport Schiphol (AMS)', 'END:VEVENT',
+        'BEGIN:VEVENT', 'UID:lisbon-ret-2027@lj', 'DTSTART:20270123T125000Z', 'DTEND:20270123T160000Z',
+        'SUMMARY:Flight LIS -> AMS (TAP Air Portugal)',
+        'DESCRIPTION:Arrive at Lisbon Airport by 10:50 WET.',
+        'LOCATION:Humberto Delgado Airport (LIS)', 'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'lisbon-flights-2027.ics';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // --- BOOKING & PASSPORT DATA (5 groups, 39 students) ---
+    const BOOKING_GROUPS = [
+      {
+        ref: 'YKQIQZ', surname: 'CHOPRA',
+        students: [
+          'Mr Ori Bicaku', 'Mr Aryan Chopra', 'Mr Farhad Chowdhury', 'Mr Amit Das',
+          'Mr Vincent Harrington', 'Mr Pawandeep Singh', 'Mr Gurveer Singh Gill',
+          'Mr Imad Uddin Shuvo Patowary', 'Mr Adrian Noah Waibel'
+        ]
+      },
+      {
+        ref: 'YKUOL7', surname: 'RONI',
+        students: [
+          'Mr Md Ismail Hossan', 'Mr Mamun Khandakar', 'Mr Mahmudfaisal Mahim', 'Mr Mdmamun Miah',
+          'Mr Mdmostafijur Rahmanlohan', 'Mr Md Roknuzzaman', 'Miss Jannatul Roni',
+          'Mr Khairulahmed Shuvo', 'Mr Mdmahinurrahman Tamjid'
+        ]
+      },
+      {
+        ref: 'YM7655', surname: 'ISLAM',
+        students: [
+          'Mr Rayhan Ahmod', 'Miss Rehena Akterrashmi', 'Miss Mymuna Begum', 'Mr Nahidul Hasan',
+          'Mr Mdsaiful Islam', 'Mr Nowshinahmed Joy', 'Mr Mdshakil Mia',
+          'Mr Muntasir Mohammad', 'Mr Mdshahinur Rahman'
+        ]
+      },
+      {
+        ref: 'YMIS2R', surname: 'AKTER',
+        students: [
+          'Miss Samiya Akter', 'Miss Sharmin Akterzime', 'Miss Sayma Akther', 'Miss Harmanpreet Kaur',
+          'Miss Navjot Kaur', 'Miss Sukhpreet Kour', 'Miss Palvi Mahey',
+          'Miss Shanjeda Shathi', 'Miss Jastania Singh'
+        ]
+      },
+      {
+        ref: 'YMM3Z6', surname: 'VANHOEK',
+        students: [
+          'Mr Shorombo Mooij', 'Mr Tushar Sharma', 'Mr Sander Vanhoek'
+        ]
+      }
+    ];
+
+    const esc = s => s.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+    const PASSPORT_KEY = 'lisbon_lj_2027_passport_done';
+    let passportDone = {};
+    let selectedStudentId = null;
+    let tapOpenedFor = {};
+    let listFilter = 'all';
+    try {
+      const p = JSON.parse(localStorage.getItem(PASSPORT_KEY));
+      if (p && typeof p === 'object') passportDone = p;
+    } catch (e) {}
+
+    function findStudentById(id) {
+      for (const g of BOOKING_GROUPS) {
+        for (let i = 0; i < g.students.length; i++) {
+          if (g.ref + '_' + i === id) {
+            return { id, name: g.students[i], ref: g.ref, surname: g.surname };
+          }
+        }
+      }
+      return null;
+    }
+
+    function selectStudent(id, scrollToBox) {
+      selectedStudentId = id;
+      renderPassportLookup();
+      if (scrollToBox) {
+        const box = document.getElementById('active-student-box');
+        if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function markTapOpened(id) {
+      tapOpenedFor[id] = true;
+      setTimeout(() => renderPassportLookup(), 100);
+    }
+
+    function setListFilter(flt) {
+      listFilter = flt;
+      ['all', 'missing', 'done'].forEach(f => {
+        const btn = document.getElementById('flt-' + f);
+        if (btn) btn.classList.toggle('active', f === flt);
+      });
+      renderPassportLookup();
+    }
+
+    function copyMissingList(btn) {
+      const lines = ['Still missing passport details on TAP (myb.flytap.com/my-bookings):', ''];
+      let missingCount = 0;
+      BOOKING_GROUPS.forEach(g => {
+        const rem = g.students.filter((_, i) => !passportDone[g.ref + '_' + i]);
+        if (rem.length) {
+          lines.push(`Booking Ref: ${g.ref} | Surname: ${g.surname}`);
+          rem.forEach(n => { lines.push(`- ${n}`); missingCount++; });
+          lines.push('');
+        }
+      });
+      const text = missingCount === 0
+        ? 'All 39 students have completed their passport details!'
+        : lines.join('\n').trim();
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      const prevHtml = btn.innerHTML;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.innerHTML = prevHtml; }, 1600);
+    }
+
+    async function confirmStudentPassport(studentId) {
+      const student = findStudentById(studentId);
+      if (!student) return;
+      await setPassportStatus(student.id, student.name, student.ref, true);
+      completedSteps[1] = true;
+      saveOnboarding();
+      updateStepperUI();
+      renderPassportLookup();
+    }
+
+    async function handleListRowToggle(studentId, studentName, bookingRef, currentlyDone) {
+      if (!currentlyDone && !tapOpenedFor[studentId]) {
+        // Require going through the selected student action box & opening TAP first
+        selectStudent(studentId, true);
+        return;
+      }
+      await setPassportStatus(studentId, studentName, bookingRef, !currentlyDone);
+      if (!currentlyDone) {
+        completedSteps[1] = true;
+        saveOnboarding();
+        updateStepperUI();
+      }
+    }
+
+    function setDbBadge(connected, label) {
+      const el = document.getElementById('db-sync-badge');
+      if (el) {
+        el.textContent = label;
+        el.style.color = connected ? '#15803d' : 'var(--muted)';
+      }
+      const coachDb = document.getElementById('coach-db-pill');
+      const dot = document.getElementById('coach-live-dot');
+      if (coachDb) {
+        coachDb.textContent = label.replace(/^[^\w]+/, '');
+        coachDb.style.color = connected ? '#15803d' : 'var(--muted)';
+      }
+      if (dot) dot.style.background = connected ? '#22c55e' : '#9ca3af';
+    }
+
+    async function fetchPassportStatuses() {
+      try {
+        const res = await fetch('/api/passports', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && data.ok && data.statuses) {
+          const next = {};
+          Object.keys(data.statuses).forEach(k => {
+            if (data.statuses[k] && data.statuses[k].done) next[k] = true;
+          });
+          passportDone = next;
+          try { localStorage.setItem(PASSPORT_KEY, JSON.stringify(passportDone)); } catch (e) {}
+          const backendLabel = data.backend === 'netlify-blobs' ? 'Cloud database live' : 'Shared SQLite database live';
+          setDbBadge(true, '🟢 ' + backendLabel + ' · Visible to everyone');
+          renderPassportLookup();
+        }
+      } catch (e) {
+        setDbBadge(false, '💾 Offline mode (saved on this device only)');
+      }
+    }
+
+    async function setPassportStatus(studentId, studentName, bookingRef, nextDone) {
+      if (nextDone) passportDone[studentId] = true;
+      else delete passportDone[studentId];
+      try { localStorage.setItem(PASSPORT_KEY, JSON.stringify(passportDone)); } catch (e) {}
+      renderPassportLookup();
+
+      try {
+        const res = await fetch('/api/passports', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            student_id: studentId,
+            student_name: studentName || '',
+            booking_ref: bookingRef || '',
+            done: nextDone
+          })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.ok && data.statuses) {
+            const synced = {};
+            Object.keys(data.statuses).forEach(k => {
+              if (data.statuses[k] && data.statuses[k].done) synced[k] = true;
+            });
+            passportDone = synced;
+            try { localStorage.setItem(PASSPORT_KEY, JSON.stringify(passportDone)); } catch (e) {}
+            const backendLabel = data.backend === 'netlify-blobs' ? 'Cloud database live' : 'Shared SQLite database live';
+            setDbBadge(true, '🟢 ' + backendLabel + ' · Saved!');
+            renderPassportLookup();
+          }
+        }
+      } catch (e) {}
+    }
+
+    function renderActiveStudentBox() {
+      const box = document.getElementById('active-student-box');
+      if (!box) return;
+      const st = selectedStudentId ? findStudentById(selectedStudentId) : null;
+      if (!st) {
+        box.classList.remove('show', 'is-done');
+        box.innerHTML = '';
+        return;
+      }
+      const done = !!passportDone[st.id];
+      const opened = !!tapOpenedFor[st.id];
+      box.classList.add('show');
+      box.classList.toggle('is-done', done);
+
+      box.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div>
+            <span class="sticker-badge ${done ? 'sb-green' : 'sb-coral'}">${done ? '✓ Passport Completed' : 'Selected Student · Action Required'}</span>
+            <div style="font-size:20px; font-weight:700; color:${done ? '#14532d' : 'var(--ink)'};">${esc(st.name)}</div>
+          </div>
+          <button type="button" class="btn btn-white btn-xs" onclick="selectedStudentId=null; renderPassportLookup();">Change name</button>
+        </div>
+
+        <div class="cred-row">
+          <div class="cred-pill">
+            <span class="label-muted">Booking Ref:</span>
+            <span class="cred-code">${st.ref}</span>
+            <button type="button" class="btn btn-gold btn-xs" onclick="copyText('${st.ref}', this, 'Copy')">Copy</button>
+          </div>
+          <div class="cred-pill">
+            <span class="label-muted">Surname:</span>
+            <span class="cred-code">${st.surname}</span>
+            <button type="button" class="btn btn-gold btn-xs" onclick="copyText('${st.surname}', this, 'Copy')">Copy</button>
+          </div>
+        </div>
+
+        ${done ? `
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-top:6px; border-top:2px dashed #141414;">
+            <div style="font-size:14px; font-weight:700; color:#14532d;">
+              🎉 Your passport is marked green in the live tracker!
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-white btn-xs" onclick="setPassportStatus('${st.id}', '${st.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}', '${st.ref}', false)">Undo tick</button>
+              <button type="button" class="btn btn-blue" onclick="completedSteps[1]=true; saveOnboarding(); goStep(2);">🔓 Continue to Step 2: Flights →</button>
+            </div>
+          </div>
+        ` : `
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding-top:8px; border-top:2px dashed #141414;">
+            <a class="btn btn-coral" href="https://myb.flytap.com/my-bookings" target="_blank" rel="noopener noreferrer" onclick="markTapOpened('${st.id}')">
+              A. Open TAP (myb.flytap.com) ↗ ${opened ? '✓' : ''}
+            </a>
+            <button type="button" class="btn btn-green" ${opened ? '' : 'disabled'} onclick="confirmStudentPassport('${st.id}')">
+              B. I've filled in my passport on TAP ✓
+            </button>
+            ${opened ? '' : '<span style="font-size:12px; font-weight:600; color:#1e3a8a;">← Click Step A to open TAP first, then Step B unlocks!</span>'}
+          </div>
+        `}
+      `;
+    }
+
+    function renderPassportLookup() {
+      const totalStudents = BOOKING_GROUPS.reduce((sum, g) => sum + g.students.length, 0);
+      const totalDone = BOOKING_GROUPS.reduce((sum, g) => sum + g.students.filter((_, i) => passportDone[g.ref + '_' + i]).length, 0);
+      const totalMissing = totalStudents - totalDone;
+
+      const overallEl = document.getElementById('passport-overall-count');
+      const overallBar = document.getElementById('passport-overall-bar');
+      if (overallEl) overallEl.textContent = `${totalDone} / ${totalStudents} completed`;
+      if (overallBar) overallBar.style.width = `${totalStudents ? Math.round((totalDone / totalStudents) * 100) : 0}%`;
+
+      if (isCoachSignedIn) {
+        const fabLabel = document.getElementById('coach-fab-label');
+        if (fabLabel) fabLabel.textContent = `Coach Panel · ${totalDone}/${totalStudents}`;
+        renderCoachSidebar();
+      }
+
+      renderActiveStudentBox();
+
+      const q = (document.getElementById('student-search').value || '').trim().toLowerCase();
+      const resultsEl = document.getElementById('search-results');
+
+      if (q.length > 0) {
+        const matches = [];
+        BOOKING_GROUPS.forEach(g => {
+          g.students.forEach((name, sIdx) => {
+            const id = g.ref + '_' + sIdx;
+            if (name.toLowerCase().includes(q) || g.ref.toLowerCase().includes(q)) {
+              matches.push({ id, name, ref: g.ref, surname: g.surname });
+            }
+          });
+        });
+
+        if (matches.length > 0) {
+          resultsEl.innerHTML = matches.map(m => {
+            const done = !!passportDone[m.id];
+            const isSel = selectedStudentId === m.id;
+            return `
+            <div class="match-card" style="${done ? 'background: #bbf7d0;' : ''}">
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                  <div class="label-muted" style="${done ? 'color:#14532d; font-weight:600;' : ''}">${done ? '✓ Passport details filled in' : 'Passport data missing for'}</div>
+                  <div style="font-size:17px; font-weight:700; color:${done ? '#14532d' : 'var(--ink)'};">${esc(m.name)}</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  ${done ? '<span class="done-pill">✓ Done</span>' : ''}
+                  <button type="button" class="btn ${isSel ? 'btn-lime' : 'btn-coral'}" onclick="selectStudent('${m.id}', true)">
+                    ${isSel ? 'Selected Above ↑' : (done ? 'Unlock Steps →' : 'Select My Name →')}
+                  </button>
+                </div>
+              </div>
+              <div class="cred-row">
+                <div class="cred-pill">
+                  <span class="label-muted">Booking Ref:</span>
+                  <span class="cred-code">${m.ref}</span>
+                  <button type="button" class="btn btn-gold btn-xs" onclick="copyText('${m.ref}', this, 'Copy')">Copy</button>
+                </div>
+                <div class="cred-pill">
+                  <span class="label-muted">Surname:</span>
+                  <span class="cred-code">${m.surname}</span>
+                  <button type="button" class="btn btn-gold btn-xs" onclick="copyText('${m.surname}', this, 'Copy')">Copy</button>
+                </div>
+              </div>
+            </div>
+          `;
+          }).join('');
+        } else {
+          resultsEl.innerHTML = `
+            <div style="margin-top:12px; padding:12px 14px; border:2px solid var(--ink); border-radius:12px; background:var(--cream); font-size:13px; font-weight:600;">
+              No match for "<strong>${esc(q)}</strong>". Try searching just your first or last name (some names are joined together on TAP bookings).
+            </div>
+          `;
+        }
+      } else {
+        resultsEl.innerHTML = '';
+      }
+
+      const grid = document.getElementById('booking-groups-grid');
+      grid.innerHTML = BOOKING_GROUPS.map((g, idx) => {
+        const doneCount = g.students.filter((_, sIdx) => passportDone[g.ref + '_' + sIdx]).length;
+        const visibleRows = g.students
+          .map((name, sIdx) => ({ name, sIdx, id: g.ref + '_' + sIdx, done: !!passportDone[g.ref + '_' + sIdx] }))
+          .filter(item => {
+            if (listFilter === 'missing') return !item.done;
+            if (listFilter === 'done') return item.done;
+            return true;
+          });
+
+        if (visibleRows.length === 0 && listFilter !== 'all') return '';
+
+        return `
+        <div class="booking-group-card">
+          <div class="group-header gh-${idx % 5}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <span style="font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:0.03em;">Group ${idx + 1}</span>
+              <span style="background:#ffffff; color:#141414; border:2px solid #141414; border-radius:999px; padding:2px 10px; font-size:11px; font-weight:600;">
+                ${doneCount}/${g.students.length} done
+              </span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <span class="cred-pill">
+                <span class="label-muted">Ref:</span>
+                <span class="cred-code" style="font-size:13px;">${g.ref}</span>
+                <button type="button" class="btn btn-gold btn-xs" onclick="copyText('${g.ref}', this, 'Copy')">Copy</button>
+              </span>
+              <span class="cred-pill">
+                <span class="label-muted">Surname:</span>
+                <span class="cred-code" style="font-size:13px;">${g.surname}</span>
+                <button type="button" class="btn btn-gold btn-xs" onclick="copyText('${g.surname}', this, 'Copy')">Copy</button>
+              </span>
+            </div>
+          </div>
+          <div class="group-body">
+            <ul class="name-list">
+              ${visibleRows.map(({ name, id, done }) => {
+                const hit = (q.length > 0 && name.toLowerCase().includes(q)) || selectedStudentId === id;
+                const cls = done ? 'passport-done' : (hit ? 'highlight' : '');
+                const safeNameArg = name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                return `
+                  <li class="${cls}" style="cursor:pointer;" onclick="selectStudent('${id}', true)">
+                    <label class="passport-check-label" onclick="event.stopPropagation()">
+                      <input type="checkbox" ${done ? 'checked' : ''} onchange="handleListRowToggle('${id}', '${safeNameArg}', '${g.ref}', ${done})" />
+                      <span class="student-name-text">${esc(name)}</span>
+                    </label>
+                    ${done
+                      ? '<span class="done-pill">✓ Done</span>'
+                      : '<span class="needed-pill">Select →</span>'}
+                  </li>`;
+              }).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+    renderPassportLookup();
+    fetchPassportStatuses();
+    setInterval(fetchPassportStatuses, 5000);
+
+    // Baggage checker
+    let bagMode = 'hand';
+    const LIM = {
+      hand: { h: 55, w: 40, d: 25, kg: 10, name: 'Hand Baggage' },
+      personal: { h: 40, w: 30, d: 15, kg: 2, name: 'Personal Item' }
+    };
+    function setBagMode(m) {
+      bagMode = m;
+      document.getElementById('mode-hand').classList.toggle('active', m === 'hand');
+      document.getElementById('mode-personal').classList.toggle('active', m === 'personal');
+      const d = m === 'hand' ? [53, 38, 22, 8.5] : [38, 28, 14, 1.8];
+      ['bag-h', 'bag-w', 'bag-d', 'bag-kg'].forEach((id, i) => document.getElementById(id).value = d[i]);
+      checkBag();
+    }
+    function checkBag() {
+      const lim = LIM[bagMode];
+      const h = +document.getElementById('bag-h').value || 0;
+      const w = +document.getElementById('bag-w').value || 0;
+      const d = +document.getElementById('bag-d').value || 0;
+      const kg = +document.getElementById('bag-kg').value || 0;
+      const errs = [];
+      if (h > lim.h) errs.push(`Height +${(h - lim.h).toFixed(0)} cm over (${lim.h} cm max)`);
+      if (w > lim.w) errs.push(`Width +${(w - lim.w).toFixed(0)} cm over (${lim.w} cm max)`);
+      if (d > lim.d) errs.push(`Depth +${(d - lim.d).toFixed(0)} cm over (${lim.d} cm max)`);
+      if (kg > lim.kg) errs.push(`Weight +${(kg - lim.kg).toFixed(1)} kg over (${lim.kg} kg max)`);
+      const box = document.getElementById('bag-result');
+      if (!errs.length) {
+        box.className = 'result-box result-ok';
+        box.textContent = `✅ Good to go! Fits TAP's ${lim.name} allowance (${lim.h}×${lim.w}×${lim.d} cm · ${lim.kg} kg).`;
+      } else {
+        box.className = 'result-box result-err';
+        box.textContent = `⚠️ Over ${lim.name} limit: ${errs.join(' · ')}`;
+      }
+    }
+    checkBag();
+
+    // Checklist
+    const KEY = 'lisbon_lj_2027_cl';
+    const GROUPS = [
+      { title: '📄 Documents & Booking', items: [
+        { id: 'conf', text: 'Check booking & fill in passport details on myb.flytap.com (required to check in!)' },
+        { id: 'id', text: 'Valid passport or EU/EEA ID (+ residence permit if non-EU)' },
+        { id: 'checkin', text: 'Check in online on myb.flytap.com (opens 36h before flight)' }
+      ]},
+      { title: '🧳 Luggage & Packing', items: [
+        { id: 'weigh', text: 'Weigh & measure bags (10 kg + 2 kg) or book extra luggage' },
+        { id: 'liq', text: 'Liquids ≤ 100 ml in a 1L clear resealable bag' },
+        { id: 'cloth', text: 'Layers, rain jacket & comfy shoes for Lisbon hills' },
+        { id: 'meds', text: 'Pack any prescription medications in hand baggage' }
+      ]},
+      { title: '💻 Learning & Daily Essentials', items: [
+        { id: 'study', text: 'Laptop, charger & notebook for LACS Anjos sessions' },
+        { id: 'cards', text: 'Debit/credit card enabled for international use' },
+        { id: 'roam', text: 'Check EU mobile roaming/data plan + power bank' }
+      ]},
+      { title: '🛫 Departure Day (3 Jan)', items: [
+        { id: 'access', text: 'Keep ID/passport & boarding pass easily accessible' },
+        { id: 'airport', text: 'Arrive at Schiphol Airport no later than 11:40' }
+      ]}
+    ];
+
+    let state = { checked: {}, custom: [] };
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY));
+      if (s) { state.checked = s.checked || {}; state.custom = s.custom || []; }
+    } catch (e) {}
+    let celebrated = false;
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+    function renderChecklist() {
+      const allGroups = [...GROUPS];
+      if (state.custom.length) allGroups.push({ title: '✨ Your Custom Items', items: state.custom, custom: true });
+      const tints = ['#dbeafe', '#fdf4ff', '#fef9c3', '#ecfccb', '#ffedd5'];
+      document.getElementById('cl-groups').innerHTML = allGroups.map((g, i) => `
+        <div class="check-group" style="background:${tints[i % tints.length]};">
+          <h4>${g.title}</h4>
+          ${g.items.map(it => `
+            <div class="check-row">
+              <label class="check-label">
+                <input type="checkbox" ${state.checked[it.id] ? 'checked' : ''} onchange="toggleItem('${it.id}')" />
+                <span>${esc(it.text)}</span>
+              </label>
+              ${g.custom ? `<button type="button" onclick="delCustom('${it.id}')" style="background:#ffffff;border:1.5px solid #141414;border-radius:6px;cursor:pointer;font-weight:600;padding:1px 6px;">✕</button>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+      updateProgress();
+    }
+
+    function toggleItem(id) { state.checked[id] = !state.checked[id]; save(); updateProgress(); }
+    function delCustom(id) { state.custom = state.custom.filter(i => i.id !== id); delete state.checked[id]; save(); renderChecklist(); }
+    function resetChecklist() { state.checked = {}; celebrated = false; save(); renderChecklist(); }
+
+    function updateProgress() {
+      const ids = [...GROUPS.flatMap(g => g.items.map(i => i.id)), ...state.custom.map(i => i.id)];
+      const done = ids.filter(id => state.checked[id]).length;
+      const pct = ids.length ? Math.round((done / ids.length) * 100) : 0;
+      document.getElementById('cl-pct').textContent = pct + '%';
+      document.getElementById('cl-bar').style.width = pct + '%';
+      document.getElementById('cl-status').textContent =
+        pct === 0 ? "Let's get packed for Lisbon!" : pct < 50 ? 'Great start—keep going!' : pct < 100 ? 'Almost ready for takeoff!' : '100% packed for Lisbon!';
+      if (pct === 100 && !celebrated) {
+        celebrated = true;
+        completedSteps[5] = true;
+        saveOnboarding();
+        updateStepperUI();
+        confetti();
+      }
+      if (pct < 100) celebrated = false;
+    }
+
+    document.getElementById('custom-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const inp = document.getElementById('custom-input');
+      const v = inp.value.trim();
+      if (!v) return;
+      state.custom.push({ id: 'u_' + Date.now(), text: v });
+      inp.value = '';
+      save();
+      renderChecklist();
+    });
+
+    function confetti() {
+      const c = document.getElementById('confetti-canvas'), ctx = c.getContext('2d');
+      c.width = innerWidth; c.height = innerHeight;
+      const cols = ['#3b8ce8', '#c8ec4a', '#f05a36', '#e796f7', '#f9bd38'];
+      const pts = Array.from({ length: 90 }, () => ({
+        x: Math.random() * c.width, y: -20 - Math.random() * 140,
+        r: 6 + Math.random() * 6, dx: (Math.random() - 0.5) * 4.5, dy: 2.5 + Math.random() * 4,
+        rot: Math.random() * 6, drot: (Math.random() - 0.5) * 0.2,
+        col: cols[Math.floor(Math.random() * cols.length)]
+      }));
+      let f = 0;
+      (function draw() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        pts.forEach(p => {
+          p.x += p.dx; p.y += p.dy; p.rot += p.drot;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.col; ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r * 0.65);
+          ctx.strokeStyle = '#141414'; ctx.lineWidth = 1.5; ctx.strokeRect(-p.r/2, -p.r/2, p.r, p.r * 0.65);
+          ctx.restore();
+        });
+        if (++f < 130) requestAnimationFrame(draw); else ctx.clearRect(0, 0, c.width, c.height);
+      })();
+    }
+
+    function renderCoachSidebar() {
+      const totalStudents = BOOKING_GROUPS.reduce((sum, g) => sum + g.students.length, 0);
+      const totalDone = BOOKING_GROUPS.reduce((sum, g) => sum + g.students.filter((_, i) => passportDone[g.ref + '_' + i]).length, 0);
+      const totalMissing = totalStudents - totalDone;
+
+      const sm = document.getElementById('coach-stat-missing');
+      const sd = document.getElementById('coach-stat-done');
+      const bf = document.getElementById('coach-bar-fill');
+      if (sm) sm.textContent = String(totalMissing);
+      if (sd) sd.textContent = String(totalDone);
+      if (bf) bf.style.width = `${totalStudents ? Math.round((totalDone / totalStudents) * 100) : 0}%`;
+
+      const fm = document.getElementById('cflt-missing');
+      const fd = document.getElementById('cflt-done');
+      const fa = document.getElementById('cflt-all');
+      if (fm) fm.textContent = `Missing (${totalMissing})`;
+      if (fd) fd.textContent = `Done (${totalDone})`;
+      if (fa) fa.textContent = `All (${totalStudents})`;
+      const fabLabel = document.getElementById('coach-fab-label');
+      if (fabLabel && isCoachSignedIn) fabLabel.textContent = `Coach Panel · ${totalDone}/${totalStudents}`;
+
+      const q = ((document.getElementById('coach-search') || {}).value || '').trim().toLowerCase();
+      const listEl = document.getElementById('coach-student-list');
+      if (!listEl) return;
+
+      const rows = [];
+      BOOKING_GROUPS.forEach(g => {
+        g.students.forEach((name, sIdx) => {
+          const id = g.ref + '_' + sIdx;
+          const done = !!passportDone[id];
+          if (coachFilter === 'missing' && done) return;
+          if (coachFilter === 'done' && !done) return;
+          if (q && !name.toLowerCase().includes(q) && !g.ref.toLowerCase().includes(q) && !g.surname.toLowerCase().includes(q)) return;
+          rows.push({ id, name, ref: g.ref, surname: g.surname, done });
+        });
+      });
+
+      if (rows.length === 0) {
+        listEl.innerHTML = `<div style="padding:14px; text-align:center; border:2px dashed var(--ink); border-radius:12px; font-size:13px; font-weight:600; color:var(--muted);">
+          ${coachFilter === 'missing' && !q ? 'All 39 students are completed.' : 'No students match this filter.'}
+        </div>`;
+        return;
+      }
+
+      listEl.innerHTML = rows.map(r => {
+        const safeName = r.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return `
+          <div class="coach-student-row ${r.done ? 'is-done' : ''}">
+            <div style="min-width:0;">
+              <div style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(r.name)}</div>
+              <div style="font-size:11px; opacity:0.78; font-family:ui-monospace, monospace;">${r.ref} · ${r.surname}</div>
+            </div>
+            <button type="button" class="btn btn-xs ${r.done ? 'btn-green' : 'btn-white'}"
+              onclick="setPassportStatus('${r.id}', '${safeName}', '${r.ref}', ${!r.done})">
+              ${r.done ? '✓ Done' : 'Mark Done'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    renderChecklist();
+    updateCoachViews();
+    updateStepperUI();
+  </script>
+</body>
+</html>

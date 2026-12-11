@@ -1,0 +1,7 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+  command = "mkdir -p public && cp index.html lisbon-hero.jpg public/"
+
+[functions]
+  node_bundler = "esbuild"
